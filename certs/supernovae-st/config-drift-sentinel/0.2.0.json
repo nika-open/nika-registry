@@ -11,12 +11,12 @@
     "effect_calls": 11,
     "findings": [],
     "llm_calls": 1,
-    "permits_boundary": "permits:\n  fs:\n    read: [\"./examples/fixtures/config-baseline.json\"]\n  exec: false\n  tools: [\"nika:emit\", \"nika:fetch\", \"nika:hash\", \"nika:jq\", \"nika:json_diff\", \"nika:json_merge_patch\", \"nika:notify\", \"nika:read\"]\n\n# review \u2014 effects too dynamic to pin statically:\n#   \u00b7 task `live_raw` reaches a dynamic URL \u2014 `net.http` cannot express 'any host'; add the resolved host(s) before running\n#   \u00b7 task `alert` reaches a dynamic URL \u2014 `net.http` cannot express 'any host'; add the resolved host(s) before running",
+    "permits_boundary": "permits:\n  fs:\n    read: [\"./examples/fixtures/config-baseline.json\"]\n  exec: false\n  tools: [\"nika:emit\", \"nika:fetch\", \"nika:hash\", \"nika:jq\", \"nika:json_diff\", \"nika:json_merge_patch\", \"nika:notify\", \"nika:read\"]\n\n# review \u2014 effects this block leaves out:\n#   \u00b7 `live_raw` needs the host it computes at run in `permits.net.http`, which also bounds at run the URL in `secrets.oncall_webhook`, whose rule reads its host from the secret (`host_from_self`): adding that host there would let that URL reach it. Keep `permits.net.http` as it is, or restructure. Letting the URL in `secrets.oncall_webhook` reach that host through `nika:notify` is a decision for the person who owns `secrets.oncall_webhook`; no host is inferred for it\n#   \u00b7 `alert` sends to the URL in `secrets.oncall_webhook` itself, whose rule reads its host from the secret (`host_from_self`): at run that URL reaches only the hosts `permits.net.http` names. Adding another host there is a decision for the person who owns `secrets.oncall_webhook`; no host is inferred for it",
     "secret_egresses": [],
     "secret_leaks": [],
     "vars_required": []
   },
-  "engine": "0.125.2",
+  "engine": "0.126.1",
   "entry": "registry/workflows/supernovae-st/config-drift-sentinel/0.2.0.toml",
   "schema": 2,
   "sha256": "0269915ab3cd9798b6ebec93342834d7ed85b1bb22a2892848d77fb8412c2d0a"

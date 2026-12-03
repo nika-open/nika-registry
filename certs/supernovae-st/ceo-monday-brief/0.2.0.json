@@ -11,12 +11,12 @@
     "effect_calls": 9,
     "findings": [],
     "llm_calls": 1,
-    "permits_boundary": "permits:\n  exec: [\"git\"]\n  tools: [\"nika:convert\", \"nika:date\", \"nika:fetch\", \"nika:jq\", \"nika:notify\", \"nika:prompt\", \"nika:read\", \"nika:write\"]\n\n# review \u2014 effects too dynamic to pin statically:\n#   \u00b7 task `news` reaches a dynamic URL \u2014 `net.http` cannot express 'any host'; add the resolved host(s) before running\n#   \u00b7 task `sheet` uses a dynamic path \u2014 `fs` cannot express 'any path'; add the resolved path(s) before running\n#   \u00b7 task `save` uses a dynamic path \u2014 `fs` cannot express 'any path'; add the resolved path(s) before running\n#   \u00b7 task `alert` reaches a dynamic URL \u2014 `net.http` cannot express 'any host'; add the resolved host(s) before running",
+    "permits_boundary": "permits:\n  exec: [\"git\"]\n  tools: [\"nika:convert\", \"nika:date\", \"nika:fetch\", \"nika:jq\", \"nika:notify\", \"nika:prompt\", \"nika:read\", \"nika:write\"]\n\n# review \u2014 effects this block leaves out:\n#   \u00b7 `news` needs hn.algolia.com in `permits.net.http`, which also bounds at run the URL in `secrets.founders_webhook`, whose rule reads its host from the secret (`host_from_self`): adding hn.algolia.com there would let that URL reach it. Keep `permits.net.http` as it is, or restructure. Letting the URL in `secrets.founders_webhook` reach hn.algolia.com through `nika:notify` is a decision for the person who owns `secrets.founders_webhook`; `hn.algolia.com` is not inferred\n#   \u00b7 task `sheet` uses a dynamic path \u2014 `fs` cannot express 'any path'; add the resolved path(s) before running\n#   \u00b7 task `save` uses a dynamic path \u2014 `fs` cannot express 'any path'; add the resolved path(s) before running\n#   \u00b7 `alert` sends to the URL in `secrets.founders_webhook` itself, whose rule reads its host from the secret (`host_from_self`): at run that URL reaches only the hosts `permits.net.http` names. Adding another host there is a decision for the person who owns `secrets.founders_webhook`; no host is inferred for it",
     "secret_egresses": [],
     "secret_leaks": [],
     "vars_required": []
   },
-  "engine": "0.125.2",
+  "engine": "0.126.1",
   "entry": "registry/workflows/supernovae-st/ceo-monday-brief/0.2.0.toml",
   "schema": 2,
   "sha256": "4573d45aa781d9899000a2fd513b3f4e24d693494536569345671427a3ea6806"

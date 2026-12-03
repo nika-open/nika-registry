@@ -11,12 +11,12 @@
     "effect_calls": 6,
     "findings": [],
     "llm_calls": 1,
-    "permits_boundary": "permits:\n  fs:\n    read: [\"examples/fixtures/CHANGELOG.md\", \"out/CHANGELOG.md\"]\n    write: [\"out/CHANGELOG.md\"]\n  exec: [\"git\"]\n  tools: [\"nika:edit\", \"nika:notify\", \"nika:prompt\", \"nika:read\", \"nika:write\"]\n\n# review \u2014 effects too dynamic to pin statically:\n#   \u00b7 task `announce` reaches a dynamic URL \u2014 `net.http` cannot express 'any host'; add the resolved host(s) before running",
+    "permits_boundary": "permits:\n  fs:\n    read: [\"examples/fixtures/CHANGELOG.md\", \"out/CHANGELOG.md\"]\n    write: [\"out/CHANGELOG.md\"]\n  exec: [\"git\"]\n  tools: [\"nika:edit\", \"nika:notify\", \"nika:prompt\", \"nika:read\", \"nika:write\"]\n\n# review \u2014 effects this block leaves out:\n#   \u00b7 `announce` sends to the URL in `secrets.team_webhook` itself, whose rule reads its host from the secret (`host_from_self`): at run that URL reaches only the hosts `permits.net.http` names. Adding another host there is a decision for the person who owns `secrets.team_webhook`; no host is inferred for it",
     "secret_egresses": [],
     "secret_leaks": [],
     "vars_required": []
   },
-  "engine": "0.125.2",
+  "engine": "0.126.1",
   "entry": "registry/workflows/supernovae-st/release-notes/0.2.0.toml",
   "schema": 2,
   "sha256": "1f05ea7ef16767b0206f09801667a096539040f7468d916b9f76ef29e8e6392b"
