@@ -11,12 +11,12 @@
     "effect_calls": 2,
     "findings": [],
     "llm_calls": 0,
-    "permits_boundary": "permits:\n  net: { http: [\"api.shop.example.com\"] }\n  exec: false\n  tools: [\"nika:fetch\", \"nika:notify\"]\n\n# review \u2014 effects too dynamic to pin statically:\n#   \u00b7 task `alert` reaches a dynamic URL \u2014 `net.http` cannot express 'any host'; add the resolved host(s) before running",
+    "permits_boundary": "permits:\n  exec: false\n  tools: [\"nika:fetch\", \"nika:notify\"]\n\n# review \u2014 effects this block leaves out:\n#   \u00b7 `alert` sends to the URL in `secrets.alerts_webhook` itself, whose rule reads its host from the secret (`host_from_self`): at run that URL reaches only the hosts `permits.net.http` names. Adding another host there is a decision for the person who owns `secrets.alerts_webhook`; no host is inferred for it\n#   \u00b7 `check` needs api.shop.example.com in `permits.net.http`, which also bounds at run the URL in `secrets.alerts_webhook`, whose rule reads its host from the secret (`host_from_self`): adding api.shop.example.com there would let that URL reach it. Keep `permits.net.http` as it is, or restructure. Letting the URL in `secrets.alerts_webhook` reach api.shop.example.com through `nika:notify` is a decision for the person who owns `secrets.alerts_webhook`; `api.shop.example.com` is not inferred",
     "secret_egresses": [],
     "secret_leaks": [],
     "vars_required": []
   },
-  "engine": "0.125.2",
+  "engine": "0.126.1",
   "entry": "registry/workflows/supernovae-st/price-watch/0.2.0.toml",
   "schema": 2,
   "sha256": "b7a723203475d7dd2dd46fb57eb8f0d26f65a27d5c98ddc52af024359b22b388"
