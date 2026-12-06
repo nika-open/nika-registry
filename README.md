@@ -130,14 +130,14 @@ then a rehearsal and its record.**
 </p>
 <p align="center"><sub>Notice the <code>audit</code> line before anything runs, then the run's chain head, read back by <code>nika trace verify</code>. Recorded with the released nika 0.123.0 in a fresh home, against the live registry; every line is the helper's or the engine's own output (<a href="scripts/media/helper-pull.tape">helper-pull.tape</a>).</sub></p>
 
-> [!IMPORTANT]
-> **By coordinate, straight from the engine: refused by released engines.**
-> `nika check` and `nika run` accept a coordinate such as
-> `registry:supernovae-st/meeting-actions@0.2.0`. Every released engine,
-> including the 0.123.0 reference release, reads index schema 1 only, and this
-> registry's `index.json` uses schema 2, so a first fetch stops with
-> `NIKA-REG-005` and writes nothing. Use the helper as above, then pass the
-> file it wrote to `nika check` and `nika run`.
+> [!NOTE]
+> **By coordinate, straight from the engine.** `nika check` and `nika run`
+> accept a coordinate such as `registry:supernovae-st/meeting-actions@0.2.0`.
+> Released engines read index schema 1 only, so [`index.json`](index.json) is
+> served at schema 1, and the same entries with each analysis status are at
+> [`index.v2.json`](index.v2.json) (schema 2). A coordinate inside your own
+> workflow's `invoke:` is still refused at check (`NIKA-COMP-001`): fetch the
+> file with the helper and invoke it by path.
 
 ## What you get
 
@@ -214,9 +214,9 @@ A few to start with, all published by `supernovae-st` at version `0.2.0`:
 | Way | What you type | Today |
 |---|---|---|
 | The helper script | `python3 scripts/get.py <name>` | Works: fetch, hash check and audit; it never runs the workflow |
-| The engine, by coordinate | `nika run registry:<owner>/<name>@<version>` | Refused by released engines: `NIKA-REG-005` on the first fetch (see the note above) |
+| The engine, by coordinate | `nika run registry:<owner>/<name>@<version>` | Works for an entry that passes check: `index.json` is served at the index schema released engines read (see the note above); a `0.1.0` entry is refused at check |
 | Inside your own workflow | `invoke: { workflow: "registry:<owner>/<name>@<version>" }` | Refused by `nika check` (`NIKA-COMP-001`): fetch the file with the helper and invoke it by path |
-| Agents and tools | one fetch of [`index.json`](index.json) | Works |
+| Agents and tools | one fetch of [`index.v2.json`](index.v2.json), or of [`index.json`](index.json) at schema 1 | Works |
 
 <details>
 <summary><b>The helper script, in detail</b></summary>
@@ -241,11 +241,10 @@ A few to start with, all published by `supernovae-st` at version `0.2.0`:
 <details>
 <summary><b>The engine, by coordinate: what the contract specifies</b></summary>
 
-- Released engines, the 0.123.0 reference release included, stop at the
-  index check (`NIKA-REG-005`) before any of the steps below. The steps
-  describe the
+- Released engines read [`index.json`](index.json), served at index schema 1.
+  The steps describe the
   [registry-v0.1](https://github.com/nika-open/nika-spec/blob/main/registry/registry-v0.1.md)
-  contract and the engine's refusal codes, for mirrors and other clients.
+  contract and the engine's refusal codes, for mirrors and other clients too.
 - `nika check` and `nika run` take `registry:<owner>/<name>`, with an
   optional `@<version>`. The owner is required.
 - Without a version, the newest one resolves on the first call and your
@@ -309,8 +308,13 @@ outputs:
 <details>
 <summary><b>For agents, tools and badges</b></summary>
 
-- [`index.json`](index.json) carries every entry in one fetch: source pin,
-  sha256, certificate summary and advisory state.
+- [`index.v2.json`](index.v2.json) carries every entry in one fetch: source
+  pin, sha256, certificate summary with its analysis status, and advisory
+  state. An unknown capability is `null` there, never `false` or `0`.
+- [`index.json`](index.json) carries the same entries at index schema 1, the
+  shape released engines read. Schema 1 has no analysis status, so an entry
+  whose analysis is not `checked` has no certificate summary there (`null`);
+  its `cert` path still names the full certificate.
 - [`llms.txt`](llms.txt) teaches the same fetch-and-verify path to AI agents.
 - Never install a name an assistant suggested without resolving it here
   first, and never skip the hash check.
@@ -510,7 +514,7 @@ suggests running a refused file.
 [`release-heal.yml`](.github/workflows/release-heal.yml) runs every day. When
 the engine has a new release, it moves the certifier's engine pin and the
 sha256-checked download in `verify.yml`, re-derives the certificates, the
-catalog, `index.json`, `llms.txt`, the badges and the estate manifest, and
+catalog, `index.json`, `index.v2.json`, `llms.txt`, the badges and the estate manifest, and
 opens one pull request for that release. Nothing lands directly: the verify
 gate re-proves the heal like any other pull request.
 

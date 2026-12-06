@@ -158,14 +158,15 @@ for _rel in _tracked():
                   "evidence": "registry entry WITHOUT the project_pack.py header — a community entry authored by PR (CONTRIBUTING.md)"})
         continue
 
-    if _rel == "index.json" and _t is not None:
+    if _rel in ("index.json", "index.v2.json") and _t is not None:
         try:
             _doc = json.loads(_t)
         except json.JSONDecodeError:
             _doc = {}
         if "index_schema" in _doc:
+            _shape = "schema_1(build())" if _rel == "index.json" else "build()"
             _add({"path": _rel, "class": "generated",
-                  "evidence": "top-level `index_schema` key = the scripts/index.py build() shape; index.py writes exactly this path in --write",
+                  "evidence": f"top-level `index_schema` key = the scripts/index.py {_shape} shape; index.py writes exactly this path in --write",
                   "derivation": {"tool": "python3 scripts/index.py --write",
                                  "gate": _INDEX_GATE, "inputs": _INDEX_INPUTS}})
             continue

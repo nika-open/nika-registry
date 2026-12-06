@@ -106,6 +106,25 @@ check("catalog names parse refusal and unknown exec", "| parse_refused | unknown
 check("catalog does not call a negative certificate clean", "0 clean · 1 unavailable" in _rendered)
 _badge = catalog_index.badge({"cert_summary": {"analysis_status": "parse_refused", "clean": False}, "advisories": []})
 check("badge names parse refusal", _badge["message"] == "parse_refused" and _badge["color"] == "orange")
+_checked = {"analysis_status": "checked", "finding_codes": [], "clean": True, "llm_calls": 2, "exec": False,
+            "broad": False, "cost_usd_bounded": 0.01, "secret_leaks": 0}
+_unknown = {"analysis_status": "parse_refused", "finding_codes": ["NIKA-PARSE-005"], "clean": False, "llm_calls": None,
+            "exec": None, "broad": None, "cost_usd_bounded": None, "secret_leaks": None}
+_v2 = {"index_schema": 2, "registry": "r", "verify": {},
+       "artifacts": [{"name": "a", "cert_summary": _checked},
+                     {"name": "b", "cert_summary": _unknown},
+                     {"name": "c", "cert_summary": None},
+                     {"name": "d", "cert_summary": {**_checked, "exec": None}}]}
+_v2_before = copy.deepcopy(_v2)
+_v1 = catalog_index.schema_1(_v2)
+check("schema-1 index declares schema 1", _v1["index_schema"] == 1 and _v1["registry"] == "r")
+check("schema-1 summary keeps exactly the schema-1 keys",
+      _v1["artifacts"][0]["cert_summary"] == {k: _checked[k] for k in catalog_index.SCHEMA_1_SUMMARY})
+check("schema-1 index gives an unanalysed entry no summary, never false",
+      _v1["artifacts"][1]["cert_summary"] is None and _v1["artifacts"][2]["cert_summary"] is None)
+check("schema-1 index gives a checked entry with an unknown capability no summary",
+      _v1["artifacts"][3]["cert_summary"] is None)
+check("schema-1 projection leaves the schema-2 document unchanged", _v2 == _v2_before)
 check("refused artifact has no run hand-off", not any(line.startswith("nika run") for line in get.handoff_lines("refused.nika", _refused)))
 
 # Issue #1684 · live workflow sources are `.nika`. Retired suffix is
