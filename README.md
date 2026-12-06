@@ -214,7 +214,7 @@ A few to start with, all published by `supernovae-st` at version `0.2.0`:
 | Way | What you type | Today |
 |---|---|---|
 | The helper script | `python3 scripts/get.py <name>` | Works: fetch, hash check and audit; it never runs the workflow |
-| The engine, by coordinate | `nika run registry:<owner>/<name>@<version>` | Works: `index.json` is served at the index schema released engines read (see the note above) |
+| The engine, by coordinate | `nika run registry:<owner>/<name>@<version>` | Works for an entry that passes check: `index.json` is served at the index schema released engines read (see the note above); a `0.1.0` entry is refused at check |
 | Inside your own workflow | `invoke: { workflow: "registry:<owner>/<name>@<version>" }` | Refused by `nika check` (`NIKA-COMP-001`): fetch the file with the helper and invoke it by path |
 | Agents and tools | one fetch of [`index.v2.json`](index.v2.json), or of [`index.json`](index.json) at schema 1 | Works |
 
