@@ -11,12 +11,12 @@
     "effect_calls": 3,
     "findings": [],
     "llm_calls": 1,
-    "permits_boundary": "permits:\n  net: { http: [\"competitor.example.com\"] }\n  exec: false\n  tools: [\"nika:fetch\", \"nika:write\"]\n\n# review \u2014 effects too dynamic to pin statically:\n#   \u00b7 task `top_page` reaches a dynamic URL \u2014 `net.http` cannot express 'any host'; add the resolved host(s) before running\n#   \u00b7 task `save` uses a dynamic path \u2014 `fs` cannot express 'any path'; add the resolved path(s) before running",
+    "permits_boundary": "permits:\n  net: { http: [\"competitor.example.com\"] }\n  exec: false\n  tools: [\"nika:fetch\", \"nika:write\"]\n\n# review \u2014 effects this block leaves out:\n#   \u00b7 task `top_page` reaches a dynamic URL \u2014 `net.http` cannot express 'any host'; add the resolved host(s) before running\n#   \u00b7 task `save` uses a dynamic path \u2014 `fs` cannot express 'any path'; add the resolved path(s) before running",
     "secret_egresses": [],
     "secret_leaks": [],
     "vars_required": []
   },
-  "engine": "0.125.2",
+  "engine": "0.126.1",
   "entry": "registry/workflows/supernovae-st/seo-content-brief/0.2.0.toml",
   "schema": 2,
   "sha256": "0766215c857a5ee223e51c1bf0a06c33a7ed5da0cfa0768b81d29adb015dc35b"
