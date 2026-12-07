@@ -24,7 +24,7 @@ export NIKA_HISTORICAL_BIN=/path/to/nika-0.119.0 # frozen first-party entries on
 
 python3 scripts/project_pack.py --write   # 1 · the entry TOMLs
 python3 scripts/cert.py --write           # 2 · certs + CATALOG.md
-python3 scripts/index.py --write          # 3 · index.json · llms.txt · badges
+python3 scripts/index.py --write          # 3 · index.json · index.v2.json · llms.txt · badges
 
 # the full verify suite (what CI runs):
 python3 scripts/project_pack.py --check
@@ -48,7 +48,9 @@ python3 scripts/selftest.py
   NOT the spec manifest's `sha256_16`, which hashes the lean display
   text. Two legitimate contracts; the registry's is the install one.
 - Never hand-edit a merged entry, a cert, `CATALOG.md`, `index.json`,
-  `llms.txt` or a badge — all six are projections.
+  `index.v2.json`, `llms.txt` or a badge — all seven are projections.
+  `index.json` is index schema 1 (what released engines read) and
+  `index.v2.json` is schema 2; `scripts/index.py` writes both.
 
 ## Verify before any PR
 

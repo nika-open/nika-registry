@@ -22,6 +22,14 @@
       "lines_sha256": "sha256:abafe5edd2558d0edeea3ac69c4a71f46992b381b77db3e3d3537193c3bfc59e"
     },
     {
+      "path": "index.v2.json",
+      "category": "historical",
+      "reason": "0.1.0 rows retain pre-cut source.path at spec 699ebb08 (index schema 2 beside the schema-1 index.json); 0.2.0 rows use the canonical suffix",
+      "owner": "nika-registry",
+      "count": 26,
+      "lines_sha256": "sha256:abafe5edd2558d0edeea3ac69c4a71f46992b381b77db3e3d3537193c3bfc59e"
+    },
+    {
       "path": "registry/workflows/supernovae-st/bookmark-triage/0.1.0.toml",
       "category": "frozen",
       "reason": "Immutable published 0.1.0 entry at spec 699ebb08; do not rewrite; 0.2.0 is the suffix cut.",
