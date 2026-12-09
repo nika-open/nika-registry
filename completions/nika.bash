@@ -31,6 +31,9 @@ _nika() {
             nika,completions)
                 cmd="nika__subcmd__completions"
                 ;;
+            nika,consent)
+                cmd="nika__subcmd__consent"
+                ;;
             nika,dap)
                 cmd="nika__subcmd__dap"
                 ;;
@@ -72,6 +75,9 @@ _nika() {
                 ;;
             nika,serve)
                 cmd="nika__subcmd__serve"
+                ;;
+            nika,session)
+                cmd="nika__subcmd__session"
                 ;;
             nika,sign)
                 cmd="nika__subcmd__sign"
@@ -118,6 +124,30 @@ _nika() {
             nika__subcmd__arm__subcmd__help,migrate)
                 cmd="nika__subcmd__arm__subcmd__help__subcmd__migrate"
                 ;;
+            nika__subcmd__consent,grant)
+                cmd="nika__subcmd__consent__subcmd__grant"
+                ;;
+            nika__subcmd__consent,help)
+                cmd="nika__subcmd__consent__subcmd__help"
+                ;;
+            nika__subcmd__consent,list)
+                cmd="nika__subcmd__consent__subcmd__list"
+                ;;
+            nika__subcmd__consent,revoke)
+                cmd="nika__subcmd__consent__subcmd__revoke"
+                ;;
+            nika__subcmd__consent__subcmd__help,grant)
+                cmd="nika__subcmd__consent__subcmd__help__subcmd__grant"
+                ;;
+            nika__subcmd__consent__subcmd__help,help)
+                cmd="nika__subcmd__consent__subcmd__help__subcmd__help"
+                ;;
+            nika__subcmd__consent__subcmd__help,list)
+                cmd="nika__subcmd__consent__subcmd__help__subcmd__list"
+                ;;
+            nika__subcmd__consent__subcmd__help,revoke)
+                cmd="nika__subcmd__consent__subcmd__help__subcmd__revoke"
+                ;;
             nika__subcmd__help,arm)
                 cmd="nika__subcmd__help__subcmd__arm"
                 ;;
@@ -132,6 +162,9 @@ _nika() {
                 ;;
             nika__subcmd__help,completions)
                 cmd="nika__subcmd__help__subcmd__completions"
+                ;;
+            nika__subcmd__help,consent)
+                cmd="nika__subcmd__help__subcmd__consent"
                 ;;
             nika__subcmd__help,dap)
                 cmd="nika__subcmd__help__subcmd__dap"
@@ -175,6 +208,9 @@ _nika() {
             nika__subcmd__help,serve)
                 cmd="nika__subcmd__help__subcmd__serve"
                 ;;
+            nika__subcmd__help,session)
+                cmd="nika__subcmd__help__subcmd__session"
+                ;;
             nika__subcmd__help,sign)
                 cmd="nika__subcmd__help__subcmd__sign"
                 ;;
@@ -204,6 +240,15 @@ _nika() {
                 ;;
             nika__subcmd__help__subcmd__arm,migrate)
                 cmd="nika__subcmd__help__subcmd__arm__subcmd__migrate"
+                ;;
+            nika__subcmd__help__subcmd__consent,grant)
+                cmd="nika__subcmd__help__subcmd__consent__subcmd__grant"
+                ;;
+            nika__subcmd__help__subcmd__consent,list)
+                cmd="nika__subcmd__help__subcmd__consent__subcmd__list"
+                ;;
+            nika__subcmd__help__subcmd__consent,revoke)
+                cmd="nika__subcmd__help__subcmd__consent__subcmd__revoke"
                 ;;
             nika__subcmd__help__subcmd__key,align)
                 cmd="nika__subcmd__help__subcmd__key__subcmd__align"
@@ -488,7 +533,7 @@ _nika() {
 
     case "${cmd}" in
         nika)
-            opts="-h -V --color --hyperlink --ascii --plain --help --version list welcome check run test inspect explain key arm serve sign doctor init wire model spec catalog try compile completions trace guard dap lsp mcp help"
+            opts="-h -V --color --hyperlink --ascii --plain --help --version list welcome check run test inspect explain key consent arm serve sign doctor init wire model spec catalog try compile completions trace guard session dap lsp mcp help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 1 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -875,6 +920,176 @@ _nika() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
+        nika__subcmd__consent)
+            opts="-h --color --hyperlink --ascii --plain --help grant list revoke help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                --color)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                --hyperlink)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__consent__subcmd__grant)
+            opts="-h --from --gate --expires-in --no-expiry --color --hyperlink --ascii --plain --help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                --from)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                --gate)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                --expires-in)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                --color)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                --hyperlink)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__consent__subcmd__help)
+            opts="grant list revoke help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__consent__subcmd__help__subcmd__grant)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__consent__subcmd__help__subcmd__help)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__consent__subcmd__help__subcmd__list)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__consent__subcmd__help__subcmd__revoke)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__consent__subcmd__list)
+            opts="-h --color --hyperlink --ascii --plain --help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                --color)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                --hyperlink)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__consent__subcmd__revoke)
+            opts="-h --color --hyperlink --ascii --plain --help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                --color)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                --hyperlink)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
         nika__subcmd__dap)
             opts="-h --color --hyperlink --ascii --plain --help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
@@ -898,12 +1113,16 @@ _nika() {
             return 0
             ;;
         nika__subcmd__doctor)
-            opts="-h --ping --json --verbose --color --hyperlink --ascii --plain --help"
+            opts="-h --ping --json --seats --verbose --color --hyperlink --ascii --plain --help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
             fi
             case "${prev}" in
+                --seats)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
                 --color)
                     COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
                     return 0
@@ -972,7 +1191,7 @@ _nika() {
             return 0
             ;;
         nika__subcmd__help)
-            opts="list welcome check run test inspect explain key arm serve sign doctor init wire model spec catalog try compile completions trace guard dap lsp mcp help"
+            opts="list welcome check run test inspect explain key consent arm serve sign doctor init wire model spec catalog try compile completions trace guard session dap lsp mcp help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1086,6 +1305,62 @@ _nika() {
         nika__subcmd__help__subcmd__completions)
             opts=""
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__help__subcmd__consent)
+            opts="grant list revoke"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__help__subcmd__consent__subcmd__grant)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__help__subcmd__consent__subcmd__list)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__help__subcmd__consent__subcmd__revoke)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
             fi
@@ -1406,6 +1681,20 @@ _nika() {
             return 0
             ;;
         nika__subcmd__help__subcmd__serve)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__help__subcmd__session)
             opts=""
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -2096,7 +2385,7 @@ _nika() {
             return 0
             ;;
         nika__subcmd__mcp__subcmd__approve)
-            opts="-h --reads-private --sends-out --no-role --color --hyperlink --ascii --plain --help"
+            opts="-h --reads-private --sends-out --no-role --yes --color --hyperlink --ascii --plain --help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -2575,6 +2864,32 @@ _nika() {
                     return 0
                     ;;
                 --cost-policy)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                --color)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                --hyperlink)
+                    COMPREPLY=($(compgen -W "always never auto" -- "${cur}"))
+                    return 0
+                    ;;
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        nika__subcmd__session)
+            opts="-h --json --intelligence --color --hyperlink --ascii --plain --help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                --intelligence)
                     COMPREPLY=($(compgen -f "${cur}"))
                     return 0
                     ;;
