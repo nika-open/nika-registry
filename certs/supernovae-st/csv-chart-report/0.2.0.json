@@ -11,12 +11,12 @@
     "effect_calls": 6,
     "findings": [],
     "llm_calls": 0,
-    "permits_boundary": "permits:\n  fs:\n    read: [\"examples/fixtures/sales.csv\"]\n    write: [\"out/revenue-by-region.svg\", \"out/revenue-report.md\"]\n  exec: false\n  tools: [\"nika:chart\", \"nika:convert\", \"nika:jq\", \"nika:read\", \"nika:write\"]",
+    "permits_boundary": "permits:\n  fs:\n    read: [\"examples/fixtures/sales.csv\"]\n    write: [\"out/revenue-by-region.svg\", \"out/revenue-report.md\"]\n  exec: false\n  tools: [\"nika:chart\", \"nika:convert\", \"nika:jq\", \"nika:read\", \"nika:write\"]\n\n# review \u2014 effects this block leaves out:\n#   \u00b7 task `chart` uses a dynamic path \u2014 `fs` cannot express 'any path'; add the resolved path(s) before running",
     "secret_egresses": [],
     "secret_leaks": [],
     "vars_required": []
   },
-  "engine": "0.126.1",
+  "engine": "0.128.1",
   "entry": "registry/workflows/supernovae-st/csv-chart-report/0.2.0.toml",
   "schema": 2,
   "sha256": "76f99d379873ea11741b0ab4ce7f7b77093acb4148fb436505c931a342caee6a"
